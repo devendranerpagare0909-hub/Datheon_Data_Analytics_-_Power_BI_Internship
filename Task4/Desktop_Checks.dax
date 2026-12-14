@@ -1,0 +1,86 @@
+// Query the saved semantic model, not a second copy of the measures.
+// Run in DAX Query View AFTER Refresh. These queries do not write targets or change the model.
+// Compare to README and QA/Control_Totals.csv. Blank budget/variance is correct before configuration.
+EVALUATE
+ROW (
+    "Rows", [Record Count], "Month count", DISTINCTCOUNT ( Financials[Date] ),
+    "Days", COUNTROWS ( DimDate ), "Units", [Total Units Sold],
+    "Gross", [Total Gross Sales], "Discounts", [Total Discounts], "Net", [Total Net Sales],
+    "COGS", [Total COGS], "Profit", [Total Profit], "Margin", [Gross Profit Margin %],
+    "COGS / net", [COGS Ratio %], "Discount / gross", [Discount Ratio %],
+    "Gross to net residual", [Net Sales Check], "Profit residual", [Profit Check],
+    "Row errors", [Reconciliation Exceptions], "Cost + Margin - 1", [Ratio Check],
+    "Loss rows", [Loss Rows], "Matched YoY months", [YoY Matched Months],
+    "Paired sales YoY", [Revenue YoY %], "Paired profit YoY", [Profit YoY %],
+    "Control", IF (
+        [Record Count] = 700 && [Reconciliation Exceptions] = 0 && [Total Units Sold] = 1125806 &&
+        ROUND ( [Total Gross Sales], 4 ) = 127931598.50 && ROUND ( [Total Discounts], 4 ) = 9205248.24 &&
+        ROUND ( [Total Net Sales], 4 ) = 118726350.26 && ROUND ( [Total COGS], 4 ) = 101832648.00 &&
+        ROUND ( [Total Profit], 4 ) = 16893702.26 && [Planning Keys] = 688 && [YoY Matched Months] = 4,
+        "PASS", "REVIEW"
+    )
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimSegment[Segment], "Records", [Record Count], "Sales", [Total Net Sales],
+    "Profit", [Total Profit], "Margin", [Segment Margin %], "COGS ratio", [COGS Ratio %],
+    "Revenue reconciliation", [Net Sales Check], "Profit reconciliation", [Profit Check]
+)
+ORDER BY [Profit] DESC
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimDate[Month Key], DimDate[Month-Year], "Rows", [Record Count],
+    "Sales", [Total Net Sales], "Profit", [Total Profit], "Prior month", [Previous Period Sales],
+    "Sales MoM", [Revenue Growth %], "Profit MoM", [Profit Growth %],
+    "Sales PY", [Prior Year Sales], "Sales YoY", [Revenue YoY %], "Profit YoY", [Profit YoY %]
+)
+ORDER BY DimDate[Month Key]
+
+EVALUATE
+SUMMARIZECOLUMNS ( 'Statement'[Step], 'Statement'[Line], "Signed", [Statement Amount],
+    "Balance", [Statement Balance], "Flow only", [Waterfall Movement] )
+ORDER BY 'Statement'[Step]
+
+EVALUATE
+ROW (
+    "Planning keys", [Planning Keys], "Targets", [Planned Keys], "Coverage", [Budget Coverage %],
+    "Status", [Budget Status], "Entered", [Entered Budget], "Actual", [Actual Sales],
+    "Budget", [Budget Sales], "Variance", [Sales Variance], "Var pct", [Sales Variance %],
+    "Achieved", [Budget Achievement %],
+    "Arithmetic guard", IF ( [Budget Coverage %] < 1,
+        IF ( ISBLANK ( [Sales Variance] ) && ISBLANK ( [Budget Sales] ), "PASS", "REVIEW" ),
+        IF ( [Sales Variance] = [Actual Sales] - [Budget Sales] &&
+            ( [Budget Sales] = 0 || ABS ( [Sales Variance %] - [Budget Achievement %] + 1 ) < 0.0000001 ), "PASS", "REVIEW" )
+    )
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimCountry[Country], DimProduct[Product], "Actual", [Actual Sales], "Budget", [Budget Sales],
+    "Coverage", [Budget Coverage %], "Variance", [Sales Variance], "Rate", [Sales Variance %], "Achievement", [Budget Achievement %]
+)
+ORDER BY DimCountry[Country], DimProduct[Product]
+
+EVALUATE
+CALCULATETABLE (
+    ROW ( "Test", "Neutral: both differences must be zero", "Net residual", [Net Sales Change], "Profit residual", [Profit Change] ),
+    TREATAS ( { 0 }, 'Sales Growth Percentage'[Sales Growth Percentage] ),
+    TREATAS ( { 0 }, 'Discount Percentage'[Discount Percentage] ),
+    TREATAS ( { 0 }, 'Manufacturing Cost Adjustment'[Manufacturing Cost Adjustment] ),
+    TREATAS ( { 0 }, 'Revenue Growth Assumption'[Revenue Growth Assumption] )
+)
+
+// Sensitivity test only. Does not persist, and is not an approved forecast.
+EVALUATE
+CALCULATETABLE (
+    ROW ( "Test", "Volume +8%, discount +2 pp, unit cost +4%, price +3%",
+        "Gross", [Projected Gross Sales], "Discount", [Projected Discounts], "Net", [Projected Net Sales],
+        "Cost", [Projected COGS], "Profit", [Projected Profit], "Margin", [Projected Gross Profit Margin %],
+        "COGS ratio", [Projected COGS Ratio %], "Margin difference pp", [Margin Change pp] ),
+    TREATAS ( { 8 }, 'Sales Growth Percentage'[Sales Growth Percentage] ),
+    TREATAS ( { 2 }, 'Discount Percentage'[Discount Percentage] ),
+    TREATAS ( { 4 }, 'Manufacturing Cost Adjustment'[Manufacturing Cost Adjustment] ),
+    TREATAS ( { 3 }, 'Revenue Growth Assumption'[Revenue Growth Assumption] )
+)

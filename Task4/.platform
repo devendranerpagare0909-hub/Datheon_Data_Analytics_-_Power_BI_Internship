@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Corporate Financial & Margin Performance Dashboard",
+    "description": "DATHON Task 4 | Corporate performance, configurable planning and simulated scenarios."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "46d21249-d78d-5e23-8b9d-5ae00bdc385e"
+  }
+}
