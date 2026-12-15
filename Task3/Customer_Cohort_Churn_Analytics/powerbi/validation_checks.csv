@@ -1,0 +1,35 @@
+Scope,Label,ExpectedCustomers,ExpectedChurned,ExpectedRetained,ExpectedChurnRatePct,ExpectedRetentionRatePct
+Global,All customers,7043,1869,5174,26.536987,73.463013
+contract,Month-to-month,3875,1655,2220,42.709677,57.290323
+contract,One year,1473,166,1307,11.269518,88.730482
+contract,Two year,1695,48,1647,2.831858,97.168142
+payment,Electronic check,2365,1071,1294,45.285412,54.714588
+payment,Mailed check,1612,308,1304,19.1067,80.8933
+payment,Bank transfer (automatic),1544,258,1286,16.709845,83.290155
+payment,Credit card (automatic),1522,232,1290,15.243101,84.756899
+internet,Fiber optic,3096,1297,1799,41.892765,58.107235
+internet,DSL,2421,459,1962,18.959108,81.040892
+internet,No,1526,113,1413,7.40498,92.59502
+tech_support,No,3473,1446,2027,41.635474,58.364526
+tech_support,Yes,2044,310,1734,15.166341,84.833659
+tech_support,No internet service,1526,113,1413,7.40498,92.59502
+cohort_summary,0–12 months,2186,1037,1149,47.438243,52.561757
+cohort_summary,13–24 months,1024,294,730,28.710938,71.289062
+cohort_summary,25–36 months,832,180,652,21.634615,78.365385
+cohort_summary,37–48 months,762,145,617,19.028871,80.971129
+cohort_summary,49–60 months,832,120,712,14.423077,85.576923
+cohort_summary,61–72 months,1407,93,1314,6.609808,93.390192
+monthly_charge_bands,Q1 - Low,1762,198,1564,11.23723,88.76277
+monthly_charge_bands,Q2 - Lower-middle,1766,434,1332,24.575311,75.424689
+monthly_charge_bands,Q3 - Upper-middle,1744,657,1087,37.672018,62.327982
+monthly_charge_bands,Q4 - High,1771,580,1191,32.749859,67.250141
+Risk segment,Fiber optic,3096,1297,1799,41.892765,58.107235
+Risk segment,No Tech Support,3473,1446,2027,41.635474,58.364526
+Risk segment,Month-to-month,3875,1655,2220,42.709677,57.290323
+Risk segment,High monthly charges,1771,580,1191,32.749859,67.250141
+Risk segment,Short tenure (0–12),2186,1037,1149,47.438243,52.561757
+Risk segment,Electronic check,2365,1071,1294,45.285412,54.714588
+Risk segment,MTM + e-check + short tenure,954,602,352,63.102725,36.897275
+Risk segment,Fiber optic + no Tech Support,2230,1101,1129,49.372197,50.627803
+Risk segment,4+ risk flags,2083,1183,900,56.793087,43.206913
+Risk segment,Fiber optic + short tenure,923,645,278,69.880823,30.119177

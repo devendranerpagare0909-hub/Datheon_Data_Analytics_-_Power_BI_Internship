@@ -1,0 +1,5 @@
+PaymentMethodKey,PaymentMethod,SortOrder
+1,Electronic check,1
+2,Mailed check,2
+3,Bank transfer (automatic),3
+4,Credit card (automatic),4

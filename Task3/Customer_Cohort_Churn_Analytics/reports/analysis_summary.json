@@ -1,0 +1,101 @@
+{
+  "kpis": {
+    "total_customers": 7043,
+    "churned_customers": 1869,
+    "retained_customers": 5174,
+    "churn_rate": 0.2653698707936959,
+    "retention_rate": 0.7346301292063041,
+    "churn_rate_pct": 26.536987079369588,
+    "retention_rate_pct": 73.4630129206304,
+    "customer_ids_unique": true,
+    "churn_flag_sum": 1869,
+    "retained_flag_sum": 5174,
+    "monthly_charges_q1": 35.5,
+    "monthly_charges_median": 70.35,
+    "monthly_charges_q3": 89.85
+  },
+  "insights": [
+    {
+      "id": "baseline",
+      "title": "Baseline churn is material",
+      "priority": "Context",
+      "evidence": "1,869 of 7,043 customers churned (26.54%); 5,174 were retained (73.46%).",
+      "recommendation": "Use the observed churn rate as a baseline for a controlled retention pilot; do not treat it as a monthly or annual rate.",
+      "metric": "Churn rate, retention rate, pilot lift"
+    },
+    {
+      "id": "early",
+      "title": "Early-tenure customers need immediate attention",
+      "priority": "P1",
+      "evidence": "0–12 months: 1,037/2,186 churned (47.44%); 61–72 months: 93/1,407 (6.61%).",
+      "recommendation": "Run a 30/60/90-day onboarding and proactive outreach pilot for short-tenure customers; track cohort-level churn and opt-outs.",
+      "metric": "Pilot vs control churn; 90-day engagement"
+    },
+    {
+      "id": "contract",
+      "title": "Month-to-month is the highest-churn contract",
+      "priority": "P1",
+      "evidence": "Month-to-month: 42.71% (1,655/3,875); two-year: 2.83% (48/1,695). Month-to-month accounts for 88.55% of churned customers.",
+      "recommendation": "Offer transparent one-/two-year migration incentives and renewal reminders; test economics and avoid coercive lock-in.",
+      "metric": "Contract migration, churn lift, incentive margin"
+    },
+    {
+      "id": "payment",
+      "title": "Electronic check is associated with higher churn",
+      "priority": "P1",
+      "evidence": "Electronic check: 45.29% (1,071/2,365); 57.30% of all churned customers used it.",
+      "recommendation": "Audit failed-payment journeys; offer opt-in autopay and clear reminders, then A/B test the experience. Do not infer payment method causes churn.",
+      "metric": "Payment failure rate, autopay adoption, churn"
+    },
+    {
+      "id": "support",
+      "title": "Explicit lack of Tech Support is a risk signal",
+      "priority": "P1",
+      "evidence": "TechSupport = No: 41.64% (1,446/3,473); Yes: 15.17% (310/2,044). 'No internet service' is excluded from this comparison.",
+      "recommendation": "Offer proactive support and a support trial to eligible internet customers; prioritize fiber customers without support and monitor service quality.",
+      "metric": "Support adoption, repeat contacts, churn"
+    },
+    {
+      "id": "fiber",
+      "title": "Fiber optic churn is elevated, especially early",
+      "priority": "P1",
+      "evidence": "Fiber optic: 41.89% (1,297/3,096); fiber + 0–12 months: 69.88% (645/923).",
+      "recommendation": "Audit fiber activation, reliability and early-life support; pilot a service-quality check-in for new fiber customers.",
+      "metric": "Activation issues, support resolution, churn"
+    },
+    {
+      "id": "intersection",
+      "title": "Overlapping flags concentrate churn risk",
+      "priority": "P1",
+      "evidence": "Month-to-month + electronic check + 0–12 months: 63.10% (602/954); 4+ flags: 56.79% (1,183/2,083).",
+      "recommendation": "Prioritize the intersection for a targeted save campaign; deduplicate customers across flags and cap outreach frequency.",
+      "metric": "Unique reach, response, pilot churn lift"
+    },
+    {
+      "id": "charges",
+      "title": "High monthly charges warrant value review",
+      "priority": "P3",
+      "evidence": "MonthlyCharges >= Q3 (89.85): 32.75% (580/1,771), +6.21 percentage points vs baseline.",
+      "recommendation": "Review plan value and service experience for high-charge customers; test personalized offers without assuming price alone causes churn.",
+      "metric": "Offer response, churn, margin"
+    }
+  ],
+  "checks": {
+    "kpi_partition": true,
+    "kpi_rates_sum_to_one": true,
+    "unique_customer_ids": true,
+    "no_missing_values": true,
+    "risk_flags_binary": true,
+    "risk_flag_count_consistent": true,
+    "cohort_customer_reconciliation": true,
+    "cohort_churn_reconciliation": true,
+    "contract_reconciliation": true,
+    "payment_reconciliation": true,
+    "internet_reconciliation": true,
+    "tech_support_reconciliation": true,
+    "monthly_charge_bands_reconciliation": true,
+    "matrix_reconciliation": true,
+    "risk_segments_overlap_by_design": true
+  },
+  "cohort_methodology": "Current tenure bands; retained / customers within each band; snapshot only; no historical monthly records or acquisition dates."
+}

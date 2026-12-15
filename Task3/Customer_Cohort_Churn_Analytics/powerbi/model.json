@@ -1,0 +1,278 @@
+{
+  "model_name": "Telco Customer Cohort & Churn",
+  "fact_table": "FactCustomers",
+  "fact_grain": "one row per customerID",
+  "fact_rows": 7043,
+  "relationships": [
+    {
+      "from_table": "DimContract",
+      "from_column": "ContractKey",
+      "to_table": "FactCustomers",
+      "to_column": "ContractKey",
+      "cardinality": "1:*",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "DimPaymentMethod",
+      "from_column": "PaymentMethodKey",
+      "to_table": "FactCustomers",
+      "to_column": "PaymentMethodKey",
+      "cardinality": "1:*",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "DimInternetService",
+      "from_column": "InternetServiceKey",
+      "to_table": "FactCustomers",
+      "to_column": "InternetServiceKey",
+      "cardinality": "1:*",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "DimTechSupport",
+      "from_column": "TechSupportKey",
+      "to_table": "FactCustomers",
+      "to_column": "TechSupportKey",
+      "cardinality": "1:*",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "DimTenureCohort",
+      "from_column": "TenureCohortKey",
+      "to_table": "FactCustomers",
+      "to_column": "TenureCohortKey",
+      "cardinality": "1:*",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "DimMonthlyChargeBand",
+      "from_column": "MonthlyChargeBandKey",
+      "to_table": "FactCustomers",
+      "to_column": "MonthlyChargeBandKey",
+      "cardinality": "1:*",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "DimGender",
+      "from_column": "GenderKey",
+      "to_table": "FactCustomers",
+      "to_column": "GenderKey",
+      "cardinality": "1:*",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "DimSeniorCitizen",
+      "from_column": "SeniorCitizenKey",
+      "to_table": "FactCustomers",
+      "to_column": "SeniorCitizenKey",
+      "cardinality": "1:*",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "DimChurn",
+      "from_column": "ChurnKey",
+      "to_table": "FactCustomers",
+      "to_column": "ChurnKey",
+      "cardinality": "1:*",
+      "cross_filter_direction": "single",
+      "active": true
+    }
+  ],
+  "disconnected_tables": [
+    "DimRiskSegment"
+  ],
+  "tables": {
+    "DimContract": {
+      "csv": "data/DimContract.csv",
+      "power_query": "PowerQuery/DimContract.pq",
+      "row_count": 3,
+      "columns": [
+        "ContractKey",
+        "Contract",
+        "SortOrder"
+      ]
+    },
+    "DimPaymentMethod": {
+      "csv": "data/DimPaymentMethod.csv",
+      "power_query": "PowerQuery/DimPaymentMethod.pq",
+      "row_count": 4,
+      "columns": [
+        "PaymentMethodKey",
+        "PaymentMethod",
+        "SortOrder"
+      ]
+    },
+    "DimInternetService": {
+      "csv": "data/DimInternetService.csv",
+      "power_query": "PowerQuery/DimInternetService.pq",
+      "row_count": 3,
+      "columns": [
+        "InternetServiceKey",
+        "InternetService",
+        "SortOrder"
+      ]
+    },
+    "DimTechSupport": {
+      "csv": "data/DimTechSupport.csv",
+      "power_query": "PowerQuery/DimTechSupport.pq",
+      "row_count": 3,
+      "columns": [
+        "TechSupportKey",
+        "TechSupport",
+        "SortOrder"
+      ]
+    },
+    "DimTenureCohort": {
+      "csv": "data/DimTenureCohort.csv",
+      "power_query": "PowerQuery/DimTenureCohort.pq",
+      "row_count": 6,
+      "columns": [
+        "TenureCohortKey",
+        "TenureCohort",
+        "SortOrder",
+        "TenureMin",
+        "TenureMax"
+      ]
+    },
+    "DimMonthlyChargeBand": {
+      "csv": "data/DimMonthlyChargeBand.csv",
+      "power_query": "PowerQuery/DimMonthlyChargeBand.pq",
+      "row_count": 4,
+      "columns": [
+        "MonthlyChargeBandKey",
+        "MonthlyChargeBand",
+        "SortOrder",
+        "Definition"
+      ]
+    },
+    "DimGender": {
+      "csv": "data/DimGender.csv",
+      "power_query": "PowerQuery/DimGender.pq",
+      "row_count": 2,
+      "columns": [
+        "GenderKey",
+        "gender",
+        "SortOrder"
+      ]
+    },
+    "DimSeniorCitizen": {
+      "csv": "data/DimSeniorCitizen.csv",
+      "power_query": "PowerQuery/DimSeniorCitizen.pq",
+      "row_count": 2,
+      "columns": [
+        "SeniorCitizenKey",
+        "SeniorCitizen",
+        "SortOrder"
+      ]
+    },
+    "DimChurn": {
+      "csv": "data/DimChurn.csv",
+      "power_query": "PowerQuery/DimChurn.pq",
+      "row_count": 2,
+      "columns": [
+        "ChurnKey",
+        "ChurnStatus",
+        "Churn",
+        "SortOrder"
+      ]
+    },
+    "DimRiskSegment": {
+      "csv": "data/DimRiskSegment.csv",
+      "power_query": "PowerQuery/DimRiskSegment.pq",
+      "row_count": 10,
+      "columns": [
+        "SegmentKey",
+        "Segment",
+        "SegmentType",
+        "Definition",
+        "Priority",
+        "SortOrder"
+      ]
+    },
+    "FactCustomers": {
+      "csv": "data/FactCustomers.csv",
+      "power_query": "PowerQuery/FactCustomers.pq",
+      "row_count": 7043,
+      "columns": [
+        "CustomerID",
+        "ContractKey",
+        "PaymentMethodKey",
+        "InternetServiceKey",
+        "TechSupportKey",
+        "TenureCohortKey",
+        "MonthlyChargeBandKey",
+        "GenderKey",
+        "SeniorCitizenKey",
+        "ChurnKey",
+        "tenure",
+        "MonthlyCharges",
+        "TotalCharges",
+        "TotalChargesWasBlank",
+        "ChurnFlag",
+        "RetainedFlag",
+        "FiberOpticFlag",
+        "NoTechSupportFlag",
+        "MonthToMonthFlag",
+        "HighMonthlyChargesFlag",
+        "ShortTenureFlag",
+        "ElectronicCheckFlag",
+        "RiskFlagCount",
+        "RiskTier",
+        "RiskTierOrder",
+        "Partner",
+        "Dependents",
+        "PhoneService",
+        "MultipleLines",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "StreamingTV",
+        "StreamingMovies",
+        "PaperlessBilling"
+      ]
+    }
+  },
+  "sort_by": {
+    "DimContract[Contract]": "DimContract[SortOrder]",
+    "DimPaymentMethod[PaymentMethod]": "DimPaymentMethod[SortOrder]",
+    "DimInternetService[InternetService]": "DimInternetService[SortOrder]",
+    "DimTechSupport[TechSupport]": "DimTechSupport[SortOrder]",
+    "DimTenureCohort[TenureCohort]": "DimTenureCohort[SortOrder]",
+    "DimMonthlyChargeBand[MonthlyChargeBand]": "DimMonthlyChargeBand[SortOrder]",
+    "DimGender[gender]": "DimGender[SortOrder]",
+    "DimSeniorCitizen[SeniorCitizen]": "DimSeniorCitizen[SortOrder]",
+    "DimRiskSegment[Segment]": "DimRiskSegment[SortOrder]",
+    "DimChurn[ChurnStatus]": "DimChurn[SortOrder]"
+  },
+  "measures": [
+    "Total Customers",
+    "Churned Customers",
+    "Retained Customers",
+    "Churn Rate",
+    "Retention Rate",
+    "Customer ID Count",
+    "Overall Baseline Churn Rate",
+    "Cohort Retention Rate",
+    "Average Monthly Charges",
+    "Total Billed Charges",
+    "Average Risk Flags",
+    "High Risk Customers (4+)",
+    "High Risk Churned (4+)",
+    "High Risk Churn Rate (4+)",
+    "Segment Customers",
+    "Segment Churned",
+    "Segment Retained",
+    "Segment Churn Rate",
+    "Segment Retention Rate",
+    "Segment Lift vs Overall (pp)"
+  ],
+  "pbix_status": "Not generated: Power BI Desktop is unavailable in this Linux environment. These are preparation files, not a PBIX."
+}

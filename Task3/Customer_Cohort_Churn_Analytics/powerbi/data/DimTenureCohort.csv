@@ -1,0 +1,7 @@
+TenureCohortKey,TenureCohort,SortOrder,TenureMin,TenureMax
+1,0–12 months,1,0,12
+2,13–24 months,2,13,24
+3,25–36 months,3,25,36
+4,37–48 months,4,37,48
+5,49–60 months,5,49,60
+6,61–72 months,6,61,72

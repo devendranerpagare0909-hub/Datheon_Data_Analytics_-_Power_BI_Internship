@@ -1,0 +1,73 @@
+Table,Column,Type,Description
+DimContract,ContractKey,Int64.Type,Dimension key
+DimContract,Contract,type text,Source attribute; see cleaned data schema
+DimContract,SortOrder,Int64.Type,Explicit display sort order
+DimPaymentMethod,PaymentMethodKey,Int64.Type,Dimension key
+DimPaymentMethod,PaymentMethod,type text,Source attribute; see cleaned data schema
+DimPaymentMethod,SortOrder,Int64.Type,Explicit display sort order
+DimInternetService,InternetServiceKey,Int64.Type,Dimension key
+DimInternetService,InternetService,type text,Source attribute; see cleaned data schema
+DimInternetService,SortOrder,Int64.Type,Explicit display sort order
+DimTechSupport,TechSupportKey,Int64.Type,Dimension key
+DimTechSupport,TechSupport,type text,Source attribute; see cleaned data schema
+DimTechSupport,SortOrder,Int64.Type,Explicit display sort order
+DimTenureCohort,TenureCohortKey,Int64.Type,Dimension key
+DimTenureCohort,TenureCohort,type text,Source attribute; see cleaned data schema
+DimTenureCohort,SortOrder,Int64.Type,Explicit display sort order
+DimTenureCohort,TenureMin,Int64.Type,Source attribute; see cleaned data schema
+DimTenureCohort,TenureMax,Int64.Type,Source attribute; see cleaned data schema
+DimMonthlyChargeBand,MonthlyChargeBandKey,Int64.Type,Dimension key
+DimMonthlyChargeBand,MonthlyChargeBand,type text,Source attribute; see cleaned data schema
+DimMonthlyChargeBand,SortOrder,Int64.Type,Explicit display sort order
+DimMonthlyChargeBand,Definition,type text,Segment or band definition
+DimGender,GenderKey,Int64.Type,Dimension key
+DimGender,gender,type text,Source attribute; see cleaned data schema
+DimGender,SortOrder,Int64.Type,Explicit display sort order
+DimSeniorCitizen,SeniorCitizenKey,Int64.Type,Dimension key
+DimSeniorCitizen,SeniorCitizen,type text,Source attribute; see cleaned data schema
+DimSeniorCitizen,SortOrder,Int64.Type,Explicit display sort order
+DimChurn,ChurnKey,Int64.Type,Dimension key
+DimChurn,ChurnStatus,type text,Source attribute; see cleaned data schema
+DimChurn,Churn,type text,Source attribute; see cleaned data schema
+DimChurn,SortOrder,Int64.Type,Explicit display sort order
+DimRiskSegment,SegmentKey,type text,Disconnected risk-segment key used by DAX SWITCH
+DimRiskSegment,Segment,type text,Source attribute; see cleaned data schema
+DimRiskSegment,SegmentType,type text,Source attribute; see cleaned data schema
+DimRiskSegment,Definition,type text,Segment or band definition
+DimRiskSegment,Priority,type text,"Analyst campaign priority, not model probability"
+DimRiskSegment,SortOrder,Int64.Type,Explicit display sort order
+FactCustomers,CustomerID,type text,Unique customer identifier (text); one row per customer
+FactCustomers,ContractKey,Int64.Type,Dimension key
+FactCustomers,PaymentMethodKey,Int64.Type,Dimension key
+FactCustomers,InternetServiceKey,Int64.Type,Dimension key
+FactCustomers,TechSupportKey,Int64.Type,Dimension key
+FactCustomers,TenureCohortKey,Int64.Type,Dimension key
+FactCustomers,MonthlyChargeBandKey,Int64.Type,Dimension key
+FactCustomers,GenderKey,Int64.Type,Dimension key
+FactCustomers,SeniorCitizenKey,Int64.Type,Dimension key
+FactCustomers,ChurnKey,Int64.Type,Dimension key
+FactCustomers,tenure,Int64.Type,Current observed tenure in months (0–72)
+FactCustomers,MonthlyCharges,type number,Current monthly charge amount; currency unspecified
+FactCustomers,TotalCharges,type number,Numeric total charges; 11 zero-tenure blanks imputed to 0
+FactCustomers,TotalChargesWasBlank,Int64.Type,1 if raw TotalCharges was blank and imputed to 0
+FactCustomers,ChurnFlag,Int64.Type,1 if Churn = Yes
+FactCustomers,RetainedFlag,Int64.Type,1 if Churn = No
+FactCustomers,FiberOpticFlag,Int64.Type,1 if InternetService = Fiber optic
+FactCustomers,NoTechSupportFlag,Int64.Type,1 if TechSupport = No; excludes No internet service
+FactCustomers,MonthToMonthFlag,Int64.Type,1 if Contract = Month-to-month
+FactCustomers,HighMonthlyChargesFlag,Int64.Type,1 if MonthlyCharges >= full-dataset Q3 (ties included)
+FactCustomers,ShortTenureFlag,Int64.Type,1 if tenure 0–12 inclusive
+FactCustomers,ElectronicCheckFlag,Int64.Type,1 if PaymentMethod = Electronic check
+FactCustomers,RiskFlagCount,Int64.Type,Sum of six individual flags; not a predictive score
+FactCustomers,RiskTier,type text,"0–1, 2, 3 or 4+ flags"
+FactCustomers,RiskTierOrder,Int64.Type,Sort order for RiskTier
+FactCustomers,Partner,type text,Source attribute; see cleaned data schema
+FactCustomers,Dependents,type text,Source attribute; see cleaned data schema
+FactCustomers,PhoneService,type text,Source attribute; see cleaned data schema
+FactCustomers,MultipleLines,type text,Source attribute; see cleaned data schema
+FactCustomers,OnlineSecurity,type text,Source attribute; see cleaned data schema
+FactCustomers,OnlineBackup,type text,Source attribute; see cleaned data schema
+FactCustomers,DeviceProtection,type text,Source attribute; see cleaned data schema
+FactCustomers,StreamingTV,type text,Source attribute; see cleaned data schema
+FactCustomers,StreamingMovies,type text,Source attribute; see cleaned data schema
+FactCustomers,PaperlessBilling,type text,Source attribute; see cleaned data schema

@@ -1,0 +1,11 @@
+SegmentKey,Segment,SegmentType,Definition,Priority,SortOrder,Customers,Churned,Retained,ChurnRate,RetentionRate,ChurnRatePct,RetentionRatePct,LiftVsBaselinePp,ChurnSharePct
+FIBER,Fiber optic,Individual,InternetService = Fiber optic,P2,1,3096,1297,1799,0.418928,0.581072,41.892765,58.107235,15.355778,69.395399
+NO_SUPPORT,No Tech Support,Individual,TechSupport = No (explicit; excludes No internet service),P2,2,3473,1446,2027,0.416355,0.583645,41.635474,58.364526,15.098487,77.367576
+MTM,Month-to-month,Individual,Contract = Month-to-month,P1,3,3875,1655,2220,0.427097,0.572903,42.709677,57.290323,16.172690,88.550027
+HIGH_MONTHLY,High monthly charges,Individual,MonthlyCharges >= full-dataset Q3 (ties included),P3,4,1771,580,1191,0.327499,0.672501,32.749859,67.250141,6.212872,31.032638
+SHORT,Short tenure (0–12),Individual,tenure between 0 and 12 inclusive,P1,5,2186,1037,1149,0.474382,0.525618,47.438243,52.561757,20.901256,55.484216
+ECHECK,Electronic check,Individual,PaymentMethod = Electronic check,P1,6,2365,1071,1294,0.452854,0.547146,45.285412,54.714588,18.748425,57.303371
+MTM_ECHECK_SHORT,MTM + e-check + short tenure,Intersection,Month-to-month AND Electronic check AND tenure 0–12,P1,7,954,602,352,0.631027,0.368973,63.102725,36.897275,36.565738,32.209738
+FIBER_NO_SUPPORT,Fiber optic + no Tech Support,Intersection,Fiber optic AND TechSupport = No,P1,8,2230,1101,1129,0.493722,0.506278,49.372197,50.627803,22.835210,58.908507
+FOUR_PLUS,4+ risk flags,Composite,At least four of the six individual flags,P1,9,2083,1183,900,0.567931,0.432069,56.793087,43.206913,30.256100,63.295880
+FIBER_SHORT,Fiber optic + short tenure,Intersection,Fiber optic AND tenure 0–12,P1,10,923,645,278,0.698808,0.301192,69.880823,30.119177,43.343836,34.510433

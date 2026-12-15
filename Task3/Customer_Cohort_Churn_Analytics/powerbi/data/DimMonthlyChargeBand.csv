@@ -1,0 +1,5 @@
+MonthlyChargeBandKey,MonthlyChargeBand,SortOrder,Definition
+1,Q1 - Low,1,MonthlyCharges <= 35.50
+2,Q2 - Lower-middle,2,35.50 < MonthlyCharges <= 70.35
+3,Q3 - Upper-middle,3,70.35 < MonthlyCharges < 89.85
+4,Q4 - High,4,MonthlyCharges >= 89.85 (ties included)

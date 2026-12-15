@@ -1,0 +1,11 @@
+SegmentKey,Segment,SegmentType,Definition,Priority,SortOrder
+FIBER,Fiber optic,Individual,InternetService = Fiber optic,P2,1
+NO_SUPPORT,No Tech Support,Individual,TechSupport = No (explicit; excludes No internet service),P2,2
+MTM,Month-to-month,Individual,Contract = Month-to-month,P1,3
+HIGH_MONTHLY,High monthly charges,Individual,MonthlyCharges >= full-dataset Q3 (ties included),P3,4
+SHORT,Short tenure (0–12),Individual,tenure between 0 and 12 inclusive,P1,5
+ECHECK,Electronic check,Individual,PaymentMethod = Electronic check,P1,6
+MTM_ECHECK_SHORT,MTM + e-check + short tenure,Intersection,Month-to-month AND Electronic check AND tenure 0–12,P1,7
+FIBER_NO_SUPPORT,Fiber optic + no Tech Support,Intersection,Fiber optic AND TechSupport = No,P1,8
+FOUR_PLUS,4+ risk flags,Composite,At least four of the six individual flags,P1,9
+FIBER_SHORT,Fiber optic + short tenure,Intersection,Fiber optic AND tenure 0–12,P1,10

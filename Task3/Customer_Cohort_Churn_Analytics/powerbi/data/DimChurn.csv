@@ -1,0 +1,3 @@
+ChurnKey,ChurnStatus,Churn,SortOrder
+0,Retained,No,1
+1,Churned,Yes,2

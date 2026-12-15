@@ -1,0 +1,402 @@
+{
+  "source_file": "telco_customer_churn.csv",
+  "source_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "shape": [
+    7043,
+    21
+  ],
+  "columns": [
+    "customerID",
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges",
+    "Churn"
+  ],
+  "raw_dtypes": {
+    "customerID": "object",
+    "gender": "object",
+    "SeniorCitizen": "int64",
+    "Partner": "object",
+    "Dependents": "object",
+    "tenure": "int64",
+    "PhoneService": "object",
+    "MultipleLines": "object",
+    "InternetService": "object",
+    "OnlineSecurity": "object",
+    "OnlineBackup": "object",
+    "DeviceProtection": "object",
+    "TechSupport": "object",
+    "StreamingTV": "object",
+    "StreamingMovies": "object",
+    "Contract": "object",
+    "PaperlessBilling": "object",
+    "PaymentMethod": "object",
+    "MonthlyCharges": "float64",
+    "TotalCharges": "object",
+    "Churn": "object"
+  },
+  "pandas_default_missing": {
+    "customerID": 0,
+    "gender": 0,
+    "SeniorCitizen": 0,
+    "Partner": 0,
+    "Dependents": 0,
+    "tenure": 0,
+    "PhoneService": 0,
+    "MultipleLines": 0,
+    "InternetService": 0,
+    "OnlineSecurity": 0,
+    "OnlineBackup": 0,
+    "DeviceProtection": 0,
+    "TechSupport": 0,
+    "StreamingTV": 0,
+    "StreamingMovies": 0,
+    "Contract": 0,
+    "PaperlessBilling": 0,
+    "PaymentMethod": 0,
+    "MonthlyCharges": 0,
+    "TotalCharges": 0,
+    "Churn": 0
+  },
+  "blank_or_whitespace_counts": {
+    "customerID": 0,
+    "gender": 0,
+    "SeniorCitizen": 0,
+    "Partner": 0,
+    "Dependents": 0,
+    "tenure": 0,
+    "PhoneService": 0,
+    "MultipleLines": 0,
+    "InternetService": 0,
+    "OnlineSecurity": 0,
+    "OnlineBackup": 0,
+    "DeviceProtection": 0,
+    "TechSupport": 0,
+    "StreamingTV": 0,
+    "StreamingMovies": 0,
+    "Contract": 0,
+    "PaperlessBilling": 0,
+    "PaymentMethod": 0,
+    "MonthlyCharges": 0,
+    "TotalCharges": 11,
+    "Churn": 0
+  },
+  "unique_counts": {
+    "customerID": 7043,
+    "gender": 2,
+    "SeniorCitizen": 2,
+    "Partner": 2,
+    "Dependents": 2,
+    "tenure": 73,
+    "PhoneService": 2,
+    "MultipleLines": 3,
+    "InternetService": 3,
+    "OnlineSecurity": 3,
+    "OnlineBackup": 3,
+    "DeviceProtection": 3,
+    "TechSupport": 3,
+    "StreamingTV": 3,
+    "StreamingMovies": 3,
+    "Contract": 3,
+    "PaperlessBilling": 2,
+    "PaymentMethod": 4,
+    "MonthlyCharges": 1585,
+    "TotalCharges": 6531,
+    "Churn": 2
+  },
+  "duplicate_rows": 0,
+  "duplicate_customer_ids": 0,
+  "invalid_customer_ids": 0,
+  "whitespace_trimmed": {
+    "customerID": 0,
+    "gender": 0,
+    "SeniorCitizen": 0,
+    "Partner": 0,
+    "Dependents": 0,
+    "tenure": 0,
+    "PhoneService": 0,
+    "MultipleLines": 0,
+    "InternetService": 0,
+    "OnlineSecurity": 0,
+    "OnlineBackup": 0,
+    "DeviceProtection": 0,
+    "TechSupport": 0,
+    "StreamingTV": 0,
+    "StreamingMovies": 0,
+    "Contract": 0,
+    "PaperlessBilling": 0,
+    "PaymentMethod": 0,
+    "MonthlyCharges": 0,
+    "Churn": 0
+  },
+  "categorical_values": {
+    "gender": {
+      "Male": 3555,
+      "Female": 3488
+    },
+    "SeniorCitizen": {
+      "0": 5901,
+      "1": 1142
+    },
+    "Partner": {
+      "No": 3641,
+      "Yes": 3402
+    },
+    "Dependents": {
+      "No": 4933,
+      "Yes": 2110
+    },
+    "PhoneService": {
+      "Yes": 6361,
+      "No": 682
+    },
+    "MultipleLines": {
+      "No": 3390,
+      "Yes": 2971,
+      "No phone service": 682
+    },
+    "InternetService": {
+      "Fiber optic": 3096,
+      "DSL": 2421,
+      "No": 1526
+    },
+    "OnlineSecurity": {
+      "No": 3498,
+      "Yes": 2019,
+      "No internet service": 1526
+    },
+    "OnlineBackup": {
+      "No": 3088,
+      "Yes": 2429,
+      "No internet service": 1526
+    },
+    "DeviceProtection": {
+      "No": 3095,
+      "Yes": 2422,
+      "No internet service": 1526
+    },
+    "TechSupport": {
+      "No": 3473,
+      "Yes": 2044,
+      "No internet service": 1526
+    },
+    "StreamingTV": {
+      "No": 2810,
+      "Yes": 2707,
+      "No internet service": 1526
+    },
+    "StreamingMovies": {
+      "No": 2785,
+      "Yes": 2732,
+      "No internet service": 1526
+    },
+    "Contract": {
+      "Month-to-month": 3875,
+      "Two year": 1695,
+      "One year": 1473
+    },
+    "PaperlessBilling": {
+      "Yes": 4171,
+      "No": 2872
+    },
+    "PaymentMethod": {
+      "Electronic check": 2365,
+      "Mailed check": 1612,
+      "Bank transfer (automatic)": 1544,
+      "Credit card (automatic)": 1522
+    },
+    "Churn": {
+      "No": 5174,
+      "Yes": 1869
+    }
+  },
+  "zero_tenure_nonblank_total_charges": 0,
+  "invalid_categorical_counts": {
+    "gender": 0,
+    "SeniorCitizen": 0,
+    "Partner": 0,
+    "Dependents": 0,
+    "PhoneService": 0,
+    "MultipleLines": 0,
+    "InternetService": 0,
+    "OnlineSecurity": 0,
+    "OnlineBackup": 0,
+    "DeviceProtection": 0,
+    "TechSupport": 0,
+    "StreamingTV": 0,
+    "StreamingMovies": 0,
+    "Contract": 0,
+    "PaperlessBilling": 0,
+    "PaymentMethod": 0,
+    "Churn": 0
+  },
+  "cleaned_dtypes": {
+    "customerID": "object",
+    "gender": "object",
+    "SeniorCitizen": "int64",
+    "Partner": "object",
+    "Dependents": "object",
+    "tenure": "int64",
+    "PhoneService": "object",
+    "MultipleLines": "object",
+    "InternetService": "object",
+    "OnlineSecurity": "object",
+    "OnlineBackup": "object",
+    "DeviceProtection": "object",
+    "TechSupport": "object",
+    "StreamingTV": "object",
+    "StreamingMovies": "object",
+    "Contract": "object",
+    "PaperlessBilling": "object",
+    "PaymentMethod": "object",
+    "MonthlyCharges": "float64",
+    "TotalCharges": "float64",
+    "Churn": "object",
+    "TotalChargesWasBlank": "int64",
+    "ChurnFlag": "int64",
+    "RetainedFlag": "int64",
+    "TenureCohort": "object",
+    "TenureCohortOrder": "int64",
+    "MonthlyChargeBand": "object",
+    "MonthlyChargeBandOrder": "int64",
+    "FiberOpticFlag": "int64",
+    "NoTechSupportFlag": "int64",
+    "MonthToMonthFlag": "int64",
+    "HighMonthlyChargesFlag": "int64",
+    "ShortTenureFlag": "int64",
+    "ElectronicCheckFlag": "int64",
+    "RiskFlagCount": "int64",
+    "RiskTier": "object",
+    "RiskTierOrder": "int64"
+  },
+  "numeric_invalid_counts": {
+    "tenure": 0,
+    "MonthlyCharges": 0,
+    "TotalCharges_nonblank": 0
+  },
+  "negative_counts": {
+    "tenure": 0,
+    "MonthlyCharges": 0,
+    "TotalCharges": 0
+  },
+  "blank_total_charges": 11,
+  "blank_total_charges_at_zero_tenure": 11,
+  "blank_total_charges_at_nonzero_tenure": 0,
+  "zero_tenure_customers": 11,
+  "imputed_total_charges": 11,
+  "imputation_policy": "Blank TotalCharges -> numeric 0.0 only when tenure = 0; original CSV preserved byte-for-byte; TotalChargesWasBlank flags imputed rows.",
+  "service_consistency_failures": {
+    "OnlineSecurity": 0,
+    "OnlineBackup": 0,
+    "DeviceProtection": 0,
+    "TechSupport": 0,
+    "StreamingTV": 0,
+    "StreamingMovies": 0,
+    "MultipleLines": 0,
+    "InternetServiceNoReverse": 0,
+    "PhoneServiceNoReverse": 0
+  },
+  "raw_numeric_summary": {
+    "tenure": {
+      "count": 7043,
+      "missing": 0,
+      "mean": 32.37114865824223,
+      "std": 24.55948102309446,
+      "min": 0.0,
+      "q1": 9.0,
+      "median": 29.0,
+      "q3": 55.0,
+      "max": 72.0
+    },
+    "MonthlyCharges": {
+      "count": 7043,
+      "missing": 0,
+      "mean": 64.76169246059918,
+      "std": 30.090047097678493,
+      "min": 18.25,
+      "q1": 35.5,
+      "median": 70.35,
+      "q3": 89.85,
+      "max": 118.75
+    },
+    "TotalCharges": {
+      "count": 7032,
+      "missing": 11,
+      "mean": 2283.300440841866,
+      "std": 2266.771361883145,
+      "min": 18.8,
+      "q1": 401.45,
+      "median": 1397.475,
+      "q3": 3794.7375,
+      "max": 8684.8
+    }
+  },
+  "cleaned_numeric_summary": {
+    "tenure": {
+      "count": 7043,
+      "missing": 0,
+      "mean": 32.37114865824223,
+      "std": 24.55948102309446,
+      "min": 0.0,
+      "q1": 9.0,
+      "median": 29.0,
+      "q3": 55.0,
+      "max": 72.0
+    },
+    "MonthlyCharges": {
+      "count": 7043,
+      "missing": 0,
+      "mean": 64.76169246059918,
+      "std": 30.090047097678493,
+      "min": 18.25,
+      "q1": 35.5,
+      "median": 70.35,
+      "q3": 89.85,
+      "max": 118.75
+    },
+    "TotalCharges": {
+      "count": 7043,
+      "missing": 0,
+      "mean": 2279.7343035638223,
+      "std": 2266.7944696890213,
+      "min": 0.0,
+      "q1": 398.55,
+      "median": 1394.55,
+      "q3": 3786.6,
+      "max": 8684.8
+    }
+  },
+  "monthly_charge_quartiles": {
+    "q1": 35.5,
+    "median": 70.35,
+    "q3": 89.85
+  },
+  "monthly_charge_q3_ties": 13,
+  "high_monthly_rule": ">= full-dataset Q3; ties included; fixed threshold, not recomputed by dashboard filters",
+  "rows_removed": 0,
+  "rows_added": 0,
+  "cleaned_rows": 7043,
+  "cleaned_columns": 37,
+  "cleaned_missing_values": 0,
+  "churn_values": {
+    "No": 5174,
+    "Yes": 1869
+  },
+  "source_preserved": true
+}

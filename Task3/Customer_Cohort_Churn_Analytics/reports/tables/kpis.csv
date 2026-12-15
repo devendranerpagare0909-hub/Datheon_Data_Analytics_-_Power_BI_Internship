@@ -1,0 +1,2 @@
+total_customers,churned_customers,retained_customers,churn_rate,retention_rate,churn_rate_pct,retention_rate_pct,customer_ids_unique,churn_flag_sum,retained_flag_sum,monthly_charges_q1,monthly_charges_median,monthly_charges_q3
+7043,1869,5174,0.265370,0.734630,26.536987,73.463013,True,1869,5174,35.500000,70.350000,89.850000

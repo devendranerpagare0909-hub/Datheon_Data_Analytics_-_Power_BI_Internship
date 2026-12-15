@@ -1,0 +1,39 @@
+{
+  "name": "DATHON Retention | Corporate",
+  "dataColors": [
+    "#0F766E",
+    "#DC4C3F",
+    "#2563EB",
+    "#F59E0B",
+    "#64748B",
+    "#0F172A"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#0F766E",
+  "good": "#0F766E",
+  "neutral": "#F59E0B",
+  "bad": "#DC4C3F",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 28,
+      "color": "#0F172A"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 15,
+      "color": "#0F172A"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#0F172A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#334155"
+    }
+  }
+}

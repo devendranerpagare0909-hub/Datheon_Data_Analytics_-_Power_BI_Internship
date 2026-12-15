@@ -1,0 +1,395 @@
+{
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "background": "#F8FAFC"
+  },
+  "theme": "theme.json",
+  "slicerSync": "Global filters",
+  "slicers": [
+    {
+      "field": "DimContract[Contract]",
+      "style": "dropdown",
+      "syncGroup": "Global filters"
+    },
+    {
+      "field": "DimPaymentMethod[PaymentMethod]",
+      "style": "dropdown",
+      "syncGroup": "Global filters"
+    },
+    {
+      "field": "DimTenureCohort[TenureCohort]",
+      "style": "dropdown",
+      "syncGroup": "Global filters"
+    },
+    {
+      "field": "DimInternetService[InternetService]",
+      "style": "dropdown",
+      "syncGroup": "Global filters"
+    }
+  ],
+  "pages": [
+    {
+      "name": "1 - Customer Churn Overview",
+      "position": 1,
+      "visuals": [
+        {
+          "id": "kpi-total",
+          "type": "card",
+          "fields": [
+            "[Total Customers]"
+          ],
+          "position": [
+            24,
+            90,
+            220,
+            100
+          ]
+        },
+        {
+          "id": "kpi-churned",
+          "type": "card",
+          "fields": [
+            "[Churned Customers]"
+          ],
+          "position": [
+            254,
+            90,
+            220,
+            100
+          ]
+        },
+        {
+          "id": "kpi-retained",
+          "type": "card",
+          "fields": [
+            "[Retained Customers]"
+          ],
+          "position": [
+            484,
+            90,
+            220,
+            100
+          ]
+        },
+        {
+          "id": "kpi-churn-rate",
+          "type": "card",
+          "fields": [
+            "[Churn Rate]"
+          ],
+          "position": [
+            714,
+            90,
+            220,
+            100
+          ]
+        },
+        {
+          "id": "kpi-retention-rate",
+          "type": "card",
+          "fields": [
+            "[Retention Rate]"
+          ],
+          "position": [
+            944,
+            90,
+            220,
+            100
+          ]
+        },
+        {
+          "id": "churn-donut",
+          "type": "donut",
+          "legend": "DimChurn[ChurnStatus]",
+          "values": [
+            "[Total Customers]"
+          ],
+          "position": [
+            24,
+            210,
+            430,
+            360
+          ]
+        },
+        {
+          "id": "contract-overview",
+          "type": "bar",
+          "axis": "DimContract[Contract]",
+          "values": [
+            "[Churn Rate]"
+          ],
+          "position": [
+            474,
+            210,
+            430,
+            360
+          ]
+        },
+        {
+          "id": "insights",
+          "type": "text",
+          "content": "Use the dataset-derived insights from reports/analysis_summary.json; do not hardcode an unvalidated claim.",
+          "position": [
+            924,
+            210,
+            320,
+            360
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 - Customer Cohort Analysis",
+      "position": 2,
+      "visuals": [
+        {
+          "id": "cohort-matrix",
+          "type": "matrix",
+          "rows": "DimTenureCohort[TenureCohort]",
+          "columns": "DimContract[Contract]",
+          "values": [
+            "[Cohort Retention Rate]"
+          ],
+          "tooltips": [
+            "[Total Customers]",
+            "[Churned Customers]"
+          ],
+          "conditionalFormatting": "0% red, 50% amber, 100% teal",
+          "position": [
+            24,
+            210,
+            610,
+            300
+          ]
+        },
+        {
+          "id": "cohort-heatmap",
+          "type": "matrix",
+          "rows": "DimTenureCohort[TenureCohort]",
+          "columns": "DimInternetService[InternetService]",
+          "values": [
+            "[Cohort Retention Rate]"
+          ],
+          "conditionalFormatting": "0% red, 50% amber, 100% teal",
+          "position": [
+            654,
+            210,
+            590,
+            300
+          ]
+        },
+        {
+          "id": "cohort-churn",
+          "type": "bar",
+          "axis": "DimTenureCohort[TenureCohort]",
+          "values": [
+            "[Churn Rate]"
+          ],
+          "position": [
+            24,
+            530,
+            610,
+            150
+          ]
+        },
+        {
+          "id": "tenure-distribution",
+          "type": "histogram",
+          "axis": "FactCustomers[tenure]",
+          "values": [
+            "[Total Customers]"
+          ],
+          "binSize": 6,
+          "position": [
+            654,
+            530,
+            590,
+            150
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 - Contract & Payment Analysis",
+      "position": 3,
+      "visuals": [
+        {
+          "id": "contract-rate",
+          "type": "bar",
+          "axis": "DimContract[Contract]",
+          "values": [
+            "[Churn Rate]"
+          ],
+          "position": [
+            24,
+            210,
+            590,
+            220
+          ]
+        },
+        {
+          "id": "payment-rate",
+          "type": "bar",
+          "axis": "DimPaymentMethod[PaymentMethod]",
+          "values": [
+            "[Churn Rate]"
+          ],
+          "position": [
+            634,
+            210,
+            610,
+            220
+          ]
+        },
+        {
+          "id": "contract-payment-heatmap",
+          "type": "matrix",
+          "rows": "DimContract[Contract]",
+          "columns": "DimPaymentMethod[PaymentMethod]",
+          "values": [
+            "[Churn Rate]"
+          ],
+          "conditionalFormatting": "0% teal, 50% amber, 100% red",
+          "position": [
+            24,
+            450,
+            760,
+            230
+          ]
+        },
+        {
+          "id": "contract-table",
+          "type": "table",
+          "columns": [
+            "DimContract[Contract]",
+            "[Total Customers]",
+            "[Churned Customers]",
+            "[Churn Rate]",
+            "[Retention Rate]"
+          ],
+          "position": [
+            804,
+            450,
+            440,
+            230
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 - High-Risk Customer Analysis",
+      "position": 4,
+      "visuals": [
+        {
+          "id": "risk-kpi",
+          "type": "card",
+          "fields": [
+            "[High Risk Customers (4+)]"
+          ],
+          "position": [
+            24,
+            90,
+            290,
+            100
+          ]
+        },
+        {
+          "id": "risk-rate",
+          "type": "card",
+          "fields": [
+            "[High Risk Churn Rate (4+)]"
+          ],
+          "position": [
+            334,
+            90,
+            290,
+            100
+          ]
+        },
+        {
+          "id": "risk-comparison",
+          "type": "bar",
+          "axis": "DimRiskSegment[Segment]",
+          "values": [
+            "[Segment Churn Rate]"
+          ],
+          "sort": "Churn rate descending",
+          "position": [
+            24,
+            210,
+            610,
+            450
+          ]
+        },
+        {
+          "id": "risk-table",
+          "type": "table",
+          "columns": [
+            "DimRiskSegment[Segment]",
+            "[Segment Customers]",
+            "[Segment Churned]",
+            "[Segment Churn Rate]",
+            "[Segment Lift vs Overall (pp)]"
+          ],
+          "position": [
+            654,
+            210,
+            590,
+            450
+          ]
+        }
+      ],
+      "notes": "DimRiskSegment is disconnected. It is an axis, not a global slicer; segment measures respect common dimension filters."
+    },
+    {
+      "name": "5 - Business Insights & Recommendations",
+      "position": 5,
+      "visuals": [
+        {
+          "id": "insights-table",
+          "type": "table",
+          "source": "reports/tables/business_insights.csv",
+          "columns": [
+            "Priority",
+            "Finding",
+            "Evidence",
+            "Recommendation",
+            "Metric"
+          ],
+          "position": [
+            24,
+            210,
+            810,
+            450
+          ]
+        },
+        {
+          "id": "action-points",
+          "type": "text",
+          "content": "P1: early-tenure onboarding; contract migration; payment experience; fiber/support quality. P2: broad support follow-up. P3: charge-value review. Validate with controlled pilots.",
+          "position": [
+            854,
+            210,
+            390,
+            450
+          ]
+        }
+      ],
+      "notes": "Insights are static analytical narrative, not customer-level facts. Do not imply they recalculate with slicers."
+    }
+  ],
+  "visualizationLayer": {
+    "scope": "Churn Visualization is a sixth section in the Dash application; in the five-page Power BI specification its charts are distributed across analytical pages.",
+    "cohort": "page 2",
+    "contractPayment": "page 3",
+    "monthlyCharges": "optional boxplot on page 4 using DimChurn[ChurnStatus] and FactCustomers[MonthlyCharges]",
+    "risk": "page 4"
+  },
+  "interaction": {
+    "crossFiltering": "Keep charts interactive; edit interactions to avoid unwanted highlighting on KPI cards.",
+    "riskAxis": "DimRiskSegment is disconnected; do not relate it to FactCustomers.",
+    "slicerBehavior": "All common slicers sync across pages 1–4; page 5 narrative is explicitly static.",
+    "blankHandling": "Rates return blank for empty denominator; do not display 0% for no data."
+  }
+}

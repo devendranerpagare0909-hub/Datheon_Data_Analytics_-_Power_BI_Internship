@@ -1,0 +1,401 @@
+{
+  "passed": true,
+  "checks": {
+    "raw_file_exists": {
+      "passed": true,
+      "detail": ""
+    },
+    "raw_sha256_preserved": {
+      "passed": true,
+      "detail": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91"
+    },
+    "raw_shape": {
+      "passed": true,
+      "detail": "(7043, 21)"
+    },
+    "raw_schema": {
+      "passed": true,
+      "detail": ""
+    },
+    "cleaned_shape": {
+      "passed": true,
+      "detail": "(7043, 37)"
+    },
+    "customer_ids_preserved": {
+      "passed": true,
+      "detail": ""
+    },
+    "customer_ids_unique": {
+      "passed": true,
+      "detail": ""
+    },
+    "cleaned_no_missing": {
+      "passed": true,
+      "detail": ""
+    },
+    "blank_total_charges_policy": {
+      "passed": true,
+      "detail": ""
+    },
+    "raw_categorical_values_preserved": {
+      "passed": true,
+      "detail": ""
+    },
+    "numeric_values_preserved": {
+      "passed": true,
+      "detail": ""
+    },
+    "baseline_independent_reconciliation": {
+      "passed": true,
+      "detail": ""
+    },
+    "cohort_reconciliation": {
+      "passed": true,
+      "detail": ""
+    },
+    "cohort_0_12": {
+      "passed": true,
+      "detail": ""
+    },
+    "cohort_13_24": {
+      "passed": true,
+      "detail": ""
+    },
+    "cohort_25_36": {
+      "passed": true,
+      "detail": ""
+    },
+    "cohort_37_48": {
+      "passed": true,
+      "detail": ""
+    },
+    "cohort_49_60": {
+      "passed": true,
+      "detail": ""
+    },
+    "cohort_61_72": {
+      "passed": true,
+      "detail": ""
+    },
+    "matrix_reconciliation": {
+      "passed": true,
+      "detail": ""
+    },
+    "risk_flag_reconciliation": {
+      "passed": true,
+      "detail": ""
+    },
+    "risk_FIBER": {
+      "passed": true,
+      "detail": ""
+    },
+    "risk_NO_SUPPORT": {
+      "passed": true,
+      "detail": ""
+    },
+    "risk_MTM": {
+      "passed": true,
+      "detail": ""
+    },
+    "risk_HIGH_MONTHLY": {
+      "passed": true,
+      "detail": ""
+    },
+    "risk_SHORT": {
+      "passed": true,
+      "detail": ""
+    },
+    "risk_ECHECK": {
+      "passed": true,
+      "detail": ""
+    },
+    "risk_MTM_ECHECK_SHORT": {
+      "passed": true,
+      "detail": ""
+    },
+    "risk_FIBER_NO_SUPPORT": {
+      "passed": true,
+      "detail": ""
+    },
+    "risk_FOUR_PLUS": {
+      "passed": true,
+      "detail": ""
+    },
+    "risk_FIBER_SHORT": {
+      "passed": true,
+      "detail": ""
+    },
+    "monthly_q3_threshold": {
+      "passed": true,
+      "detail": ""
+    },
+    "required_files": {
+      "passed": true,
+      "detail": ""
+    },
+    "no_fake_pbix": {
+      "passed": true,
+      "detail": "PBIX intentionally absent; Desktop unavailable"
+    },
+    "all_visualizations_present": {
+      "passed": true,
+      "detail": ""
+    },
+    "png_churn_distribution": {
+      "passed": true,
+      "detail": "1406x911"
+    },
+    "png_retention_distribution": {
+      "passed": true,
+      "detail": "1694x1069"
+    },
+    "png_contract_analysis": {
+      "passed": true,
+      "detail": "1955x855"
+    },
+    "png_payment_analysis": {
+      "passed": true,
+      "detail": "1955x888"
+    },
+    "png_tenure_analysis": {
+      "passed": true,
+      "detail": "1947x952"
+    },
+    "png_cohort_churn": {
+      "passed": true,
+      "detail": "1768x911"
+    },
+    "png_monthly_charges_churn": {
+      "passed": true,
+      "detail": "1947x952"
+    },
+    "png_monthly_charge_bands": {
+      "passed": true,
+      "detail": "1768x911"
+    },
+    "png_internet_service_churn": {
+      "passed": true,
+      "detail": "1955x855"
+    },
+    "png_tech_support_churn": {
+      "passed": true,
+      "detail": "1955x888"
+    },
+    "png_cohort_retention_matrix": {
+      "passed": true,
+      "detail": "1593x1057"
+    },
+    "png_cohort_internet_retention_heatmap": {
+      "passed": true,
+      "detail": "1593x1058"
+    },
+    "png_churn_heatmap": {
+      "passed": true,
+      "detail": "1613x997"
+    },
+    "png_high_risk_analysis": {
+      "passed": true,
+      "detail": "2034x1127"
+    },
+    "png_customer_demographics": {
+      "passed": true,
+      "detail": "1926x1276"
+    },
+    "png_numerical_distributions": {
+      "passed": true,
+      "detail": "2297x931"
+    },
+    "png_service_distribution": {
+      "passed": true,
+      "detail": "1926x1249"
+    },
+    "png_correlation_heatmap": {
+      "passed": true,
+      "detail": "1410x1079"
+    },
+    "png_risk_flag_distribution": {
+      "passed": true,
+      "detail": "1947x931"
+    },
+    "html_interactive_churn": {
+      "passed": true,
+      "detail": "Offline Plotly JS embedded"
+    },
+    "html_interactive_cohort": {
+      "passed": true,
+      "detail": "Offline Plotly JS embedded"
+    },
+    "pdf_readable": {
+      "passed": true,
+      "detail": "16 pages; 14,760 extracted characters"
+    },
+    "pdf_key_values": {
+      "passed": true,
+      "detail": ""
+    },
+    "pdf_pages_render": {
+      "passed": true,
+      "detail": "16/16 rendered"
+    },
+    "notebook_valid": {
+      "passed": true,
+      "detail": ""
+    },
+    "notebook_executed": {
+      "passed": true,
+      "detail": "9 code cells executed"
+    },
+    "powerbi_fact_rows": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_fact_flags": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_relationship_DimContract": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_relationship_DimPaymentMethod": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_relationship_DimInternetService": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_relationship_DimTechSupport": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_relationship_DimTenureCohort": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_relationship_DimMonthlyChargeBand": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_relationship_DimGender": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_relationship_DimSeniorCitizen": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_relationship_DimChurn": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_risk_dimension": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_dax_complete": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_query_DimContract": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_query_DimPaymentMethod": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_query_DimInternetService": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_query_DimTechSupport": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_query_DimTenureCohort": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_query_DimMonthlyChargeBand": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_query_DimGender": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_query_DimSeniorCitizen": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_query_DimChurn": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_query_DimRiskSegment": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_query_FactCustomers": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_json_valid": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_five_pages": {
+      "passed": true,
+      "detail": ""
+    },
+    "powerbi_validation_values": {
+      "passed": true,
+      "detail": ""
+    },
+    "excel_workbook": {
+      "passed": true,
+      "detail": ""
+    },
+    "excel_matrix": {
+      "passed": true,
+      "detail": ""
+    },
+    "recommendations_deliverable": {
+      "passed": true,
+      "detail": ""
+    },
+    "application_source": {
+      "passed": true,
+      "detail": ""
+    },
+    "application_six_sections": {
+      "passed": true,
+      "detail": ""
+    },
+    "application_screenshots": {
+      "passed": true,
+      "detail": ""
+    },
+    "browser_qa_report": {
+      "passed": true,
+      "detail": ""
+    },
+    "readme_complete": {
+      "passed": true,
+      "detail": ""
+    },
+    "audit_complete": {
+      "passed": true,
+      "detail": ""
+    }
+  },
+  "failed": [],
+  "metrics": {
+    "pdf_pages": 16,
+    "pdf_text_characters": 14760,
+    "notebook_code_cells": 9,
+    "notebook_cells": 17
+  },
+  "powerbi_desktop_status": "Not executed: Power BI Desktop unavailable in Linux; no PBIX generated."
+}
