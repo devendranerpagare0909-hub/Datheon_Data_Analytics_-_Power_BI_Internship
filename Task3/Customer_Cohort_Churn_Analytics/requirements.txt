@@ -16,3 +16,5 @@ Pillow==13.0.0
 pytest==9.0.3
 # Optional visual QA of PDF pages (also used by the validation utility if installed).
 PyMuPDF==1.26.7
+
+gunicorn
